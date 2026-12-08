@@ -1,6 +1,13 @@
-# StuffNext — ระบบบริหารจัดการครุภัณฑ์โรงเรียน
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
+    <img src="public/logo.svg" alt="StuffNext" height="48">
+  </picture>
+</p>
 
-ระบบทะเบียนครุภัณฑ์ของ **โรงเรียนศรีนครินทร์วิทยานุเคราะห์** (Srinakarin Inventory) พัฒนาเป็น Full-stack Web Application ด้วย Next.js, Tailwind CSS, Prisma และ PostgreSQL
+# StuffNext — ระบบบริหารจัดการครุภัณฑ์
+
+**StuffNext** คือระบบทะเบียนครุภัณฑ์สำหรับหน่วยงานที่ของกระจายอยู่ตามห้อง พัฒนาเป็น Full-stack Web Application ด้วย Next.js, Tailwind CSS, Prisma และ PostgreSQL
 
 ระบบนี้บันทึกว่าครุภัณฑ์แต่ละรายการอยู่ห้องไหน มีจำนวนเท่าไร และพร้อมใช้งานกี่ชิ้น ผู้ใช้ยืมครุภัณฑ์จากห้องหนึ่งไปใช้อีกห้องหนึ่งได้ และระบบเก็บประวัติการยืม-คืนไว้ตรวจสอบย้อนหลัง
 
@@ -84,6 +91,7 @@ stuffnext/
 ├── app/
 │   ├── page.tsx                 # หน้าแรก
 │   ├── layout.tsx               # Root layout (ฟอนต์, SessionProvider, Navbar)
+│   ├── icon.svg, apple-icon.png # ไอคอนเว็บ (ตราโลโก้ StuffNext)
 │   ├── login/                   # หน้าเข้าสู่ระบบ
 │   ├── home/                    # รายการสถานที่ (ห้อง)
 │   ├── allasset/                # รายการครุภัณฑ์ทั้งหมด + รายละเอียด [id]
@@ -94,7 +102,7 @@ stuffnext/
 │   └── component/
 │       ├── navbar/              # แถบนำทาง (desktop + drawer บนมือถือ)
 │       ├── Session/             # SessionProvider ของ NextAuth
-│       └── ui/                  # คอมโพเนนต์กลาง: Button, Field, Modal, Toast, Data, ImageUpload, icons
+│       └── ui/                  # คอมโพเนนต์กลาง: Button, Field, Modal, Toast, Data, ImageUpload, Logo, icons
 ├── lib/
 │   ├── authOptions.ts           # การตั้งค่า NextAuth
 │   ├── prisma.ts                # Prisma client (singleton)
@@ -106,6 +114,7 @@ stuffnext/
 ├── prisma/
 │   ├── schema.prisma            # Schema ฐานข้อมูล
 │   └── migrations/              # Migration history
+├── public/                      # โลโก้: logo.svg (พื้นสว่าง), logo-dark.svg (พื้นมืด), logo-mark.svg (ตรา)
 ├── docs/                        # design-system.json และเอกสารประกอบหน้าจอ
 ├── nginx/default.conf           # Reverse proxy + rate limit
 ├── middleware.tsx               # ป้องกันเส้นทาง /admin
@@ -364,14 +373,7 @@ UI ใช้ระบบดีไซน์ **"ทะเบียนโลหะ 
 
 - ฟอนต์ **IBM Plex Sans Thai** สำหรับเนื้อหา และ **IBM Plex Mono** สำหรับรหัสและตัวเลข
 - โทนสีพื้นเทาอุ่น ตัวอักษรสีเข้ม เขียว (`stock`) สำหรับของพร้อมใช้ และส้มสนิม (`tag`) เป็นสีเน้น
+- โลโก้เป็นป้ายทะเบียนปลายแหลมที่มีขีดนับสามขีด ใช้ในแอปผ่าน `LogoBadge` (`app/component/ui/Logo.tsx`)
 - มีสถานะ loading / empty / error ครบทุกหน้า และคำนึงถึง accessibility
 - รายละเอียด token สี ตัวอักษร ระยะห่าง และหลักการออกแบบอยู่ใน [`DESIGN.md`](DESIGN.md) และ [`docs/design-system.json`](docs/design-system.json)
 - บริบทผู้ใช้และข้อจำกัดของผลิตภัณฑ์อยู่ใน [`PRODUCT.md`](PRODUCT.md)
-
----
-
-## ข้อมูลโรงเรียน
-
-**โรงเรียนศรีนครินทร์วิทยานุเคราะห์**
-119 ถนนเพชรเกษม ตำบลคลองทราย อำเภอนาทวี จังหวัดสงขลา 90160
-อีเมล: Srinakarin.school@gmail.com · โทร: 074-371744-5, 082-5234382 · เว็บไซต์: [srinakarin.ac.th](https://srinakarin.ac.th)

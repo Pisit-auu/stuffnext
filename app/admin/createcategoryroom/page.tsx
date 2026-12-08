@@ -46,7 +46,7 @@ export default function CreateCategoryRoom() {
           { label: "เพิ่มประเภทของสถานที่" },
         ]}
         title="เพิ่มประเภทของสถานที่"
-        meta="ใช้จัดกลุ่มห้อง เช่น ห้องเรียน ห้องปฏิบัติการ ห้องพักครู"
+        meta="ใช้จัดกลุ่มห้อง เช่น ห้องประชุม ห้องปฏิบัติการ ห้องเก็บของ"
       />
 
       <form onSubmit={handleSubmit} className="plate px-4 py-5 sm:px-6 sm:py-6" noValidate>
@@ -55,7 +55,7 @@ export default function CreateCategoryRoom() {
           required
           value={name}
           error={error || undefined}
-          placeholder="เช่น ห้องเรียน"
+          placeholder="เช่น ห้องประชุม"
           onChange={(e) => setName(e.target.value)}
         />
 

@@ -345,7 +345,7 @@ export default function AssetDetail() {
 
           <div className="mt-5 border-t border-edge pt-4">
             <div className="flex items-center justify-between gap-4">
-              <span className="text-meta text-ink-2">รวมทั้งโรงเรียน</span>
+              <span className="text-meta text-ink-2">รวมทุกห้อง</span>
               <TickBar
                 available={totals.allAvailable}
                 broken={totals.allUnavailable}

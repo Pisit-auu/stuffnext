@@ -14,6 +14,7 @@ import {
   IconClock,
   IconUser,
 } from "../ui/icons";
+import { LogoBadge } from "../ui/Logo";
 import { isAdminRole } from "@/lib/types";
 
 type NavLink = { href: string; label: string; icon: React.ReactNode };
@@ -104,15 +105,13 @@ export default function NavbarGlobal() {
             href="/"
             className="group flex min-w-0 items-center gap-2.5 rounded focus-visible:outline-offset-4"
           >
-            <span className="flex h-8 items-center border border-white/25 px-2 font-mono text-[0.8125rem] font-medium tracking-[0.14em] text-ink-rail transition-colors group-hover:border-white/60">
-              SNK
-            </span>
+            <LogoBadge className="transition-shadow duration-[var(--dur)] group-hover:ring-white/60" />
             <span className="min-w-0">
               <span className="block truncate text-[0.9375rem] font-semibold leading-tight text-ink-rail">
                 ทะเบียนครุภัณฑ์
               </span>
               <span className="hidden text-[0.6875rem] uppercase tracking-[0.1em] text-ink-rail-2 sm:block">
-                Srinakarin Inventory
+                StuffNext
               </span>
             </span>
           </Link>
@@ -224,7 +223,7 @@ export default function NavbarGlobal() {
                   {signedIn ? displayName : "ทะเบียนครุภัณฑ์"}
                 </p>
                 <p className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-rail-2">
-                  Srinakarin
+                  StuffNext
                 </p>
               </div>
               <button

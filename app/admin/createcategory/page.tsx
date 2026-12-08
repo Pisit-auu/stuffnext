@@ -66,7 +66,7 @@ export default function CreateCategory() {
             required
             value={name}
             error={errors.name}
-            placeholder="เช่น การศึกษา, สำนักงาน"
+            placeholder="เช่น สำนักงาน, คอมพิวเตอร์"
             onChange={(e) => setName(e.target.value)}
           />
         </div>
