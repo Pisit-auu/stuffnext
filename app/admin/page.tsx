@@ -486,7 +486,7 @@ export default function Admin() {
       <PageHeader
         trail={[{ label: "หน้าแรก", href: "/" }, { label: "จัดการทะเบียน" }]}
         title="จัดการทะเบียน"
-        meta="เพิ่ม แก้ไข และลบครุภัณฑ์ สถานที่ และประเภทต่าง ๆ ของโรงเรียน"
+        meta="เพิ่ม แก้ไข และลบครุภัณฑ์ สถานที่ และประเภทต่าง ๆ ในทะเบียน"
         actions={
           <>
             <Button onClick={handleDownload} icon={<IconSheet size={16} />}>
@@ -690,7 +690,7 @@ export default function Admin() {
                 empty={
                   <EmptyState
                     title="ยังไม่มีประเภทของสถานที่"
-                    description="เช่น ห้องเรียน ห้องปฏิบัติการ ห้องพักครู"
+                    description="เช่น ห้องประชุม ห้องปฏิบัติการ ห้องเก็บของ"
                     action={
                       <ButtonLink href="/admin/createcategoryroom" variant="primary">
                         เพิ่มประเภทของสถานที่

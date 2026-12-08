@@ -192,7 +192,7 @@ export default function Home() {
           rows={filtered}
           rowKey={(l) => l.id}
           loading={loading}
-          caption="รายชื่อสถานที่ทั้งหมดในโรงเรียน"
+          caption="รายชื่อสถานที่ทั้งหมด"
           empty={
             locations.length === 0 ? (
               <EmptyState

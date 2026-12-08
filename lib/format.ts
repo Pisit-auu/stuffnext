@@ -24,7 +24,7 @@ export function formatDateTime(value?: string | Date | null): string {
   });
 }
 
-/** วันที่สำหรับไฟล์ Excel — คงรูปแบบเดิมที่โรงเรียนใช้อยู่ */
+/** วันที่สำหรับไฟล์ Excel — คงรูปแบบเดิมที่ใช้ในรายงานอยู่ */
 export function formatDateForSheet(value?: string | Date | null): string {
   if (!value) return "-";
   const d = value instanceof Date ? value : new Date(value);

@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight, IconAsset, IconClock, IconReturn } from "./component/ui/icons";
+import { LogoBadge } from "./component/ui/Logo";
 
-export const metadata = {
-  title: "หน้าแรก",
-};
+// ไม่ตั้ง title ที่นี่ — template ของ layout ไม่ครอบ page ใน segment เดียวกัน
+// หน้าแรกจึงใช้ค่าเริ่มต้น "ทะเบียนครุภัณฑ์ · StuffNext" เพื่อให้ชื่อระบบขึ้นบนแท็บ
 
 const drawers = [
   {
@@ -17,7 +16,7 @@ const drawers = [
   {
     href: "/allasset",
     address: "/allasset",
-    title: "ค้นครุภัณฑ์ทั้งโรงเรียน",
+    title: "ค้นครุภัณฑ์ทุกห้อง",
     description: "ค้นหาด้วยชื่อหรือประเภท แล้วดูว่าของชิ้นนั้นกระจายอยู่ห้องไหนบ้าง",
     icon: <IconAsset size={20} />,
   },
@@ -29,6 +28,40 @@ const drawers = [
     icon: <IconClock size={20} />,
   },
 ];
+
+/** เครื่องหมายที่ใช้ซ้ำทุกหน้า — สีและขีดชุดเดียวกับ TickBar */
+const legend = [
+  {
+    mark: <span className="tag-strip font-mono">รหัส</span>,
+    title: "แถบรหัส",
+    description: "รหัสครุภัณฑ์หรือชื่อห้อง ขึ้นต้นทุกแถว ใช้ค้นหาและอ้างอิง",
+  },
+  {
+    mark: <Ticks count={4} />,
+    title: "พร้อมใช้งาน",
+    description: "อยู่ในห้องและยืมได้ทันที",
+  },
+  {
+    mark: <Ticks count={2} tone="out" />,
+    title: "ถูกยืมออก",
+    description: "ย้ายไปห้องอื่นแล้ว ยังไม่ได้คืน",
+  },
+  {
+    mark: <Ticks count={2} tone="none" />,
+    title: "ใช้งานไม่ได้",
+    description: "ชำรุดหรือรอซ่อม ไม่นับเป็นของที่ยืมได้",
+  },
+];
+
+function Ticks({ count, tone }: { count: number; tone?: "out" | "none" }) {
+  return (
+    <span className="flex items-end gap-[2px]" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} className={`tick${tone ? ` tick--${tone}` : ""}`} />
+      ))}
+    </span>
+  );
+}
 
 export default function Landing() {
   return (
@@ -42,8 +75,8 @@ export default function Landing() {
               <span className="mt-1 block text-ink-2">ที่รู้ว่าของอยู่ห้องไหน</span>
             </h1>
             <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-2">
-              ครุภัณฑ์ของโรงเรียนศรีนครินทร์วิทยานุเคราะห์ไม่ได้อยู่ในคลังกลาง
-              แต่กระจายอยู่ตามห้อง ระบบนี้เก็บว่าของแต่ละชิ้นอยู่ห้องไหน
+              StuffNext เก็บทะเบียนโดยยึดห้องเป็นหลัก เพราะครุภัณฑ์ไม่ได้อยู่ในคลังกลาง
+              แต่กระจายอยู่ตามห้อง ระบบนี้บอกได้ว่าของแต่ละชิ้นอยู่ห้องไหน
               เหลือให้ยืมกี่ชิ้น และใครยืมไปเมื่อไร โดยที่ยอดของทั้งสองห้องยังตรงกันเสมอ
             </p>
 
@@ -55,37 +88,38 @@ export default function Landing() {
                 เริ่มที่รายชื่อห้อง
                 <IconArrowRight size={17} />
               </Link>
-              <a
-                href="https://www.srinakarin.ac.th/about.html"
-                target="_blank"
-                rel="noreferrer noopener"
+              <Link
+                href="/allasset"
                 className="inline-flex h-11 items-center gap-2 rounded border border-edge-strong bg-plate px-4 text-base text-ink shadow-plate transition-colors duration-[var(--dur)] hover:border-ink"
               >
-                เว็บไซต์โรงเรียน
-              </a>
+                ค้นครุภัณฑ์ทั้งหมด
+              </Link>
             </div>
           </div>
 
-          {/* ภาพโรงเรียนติดตั้งเหมือนแผ่นป้ายบนหน้าลิ้นชัก */}
-          <figure className="relative">
-            <div className="plate overflow-hidden p-2">
-              <Image
-                src="/head.jpg"
-                alt="อาคารเรียนโรงเรียนศรีนครินทร์วิทยานุเคราะห์"
-                width={1200}
-                height={800}
-                priority
-                sizes="(max-width: 1024px) 100vw, 46vw"
-                className="h-auto w-full object-cover"
-              />
-              <figcaption className="mt-2 flex items-baseline justify-between gap-3 border-t border-edge px-1 pt-2">
-                <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-3">
-                  Srinakarin Wittayanukhro School
-                </span>
-                <span className="text-meta text-ink-2">นาทวี · สงขลา</span>
-              </figcaption>
+          {/* แผ่นป้ายอธิบายเครื่องหมาย — ติดไว้บนหน้าลิ้นชักให้อ่านก่อนเปิด */}
+          <aside aria-labelledby="legend-title" className="plate p-2">
+            <div className="drawer-face px-4 pb-6 pt-4 sm:px-5">
+              <h2 id="legend-title" className="text-xl font-semibold text-ink">
+                วิธีอ่านป้ายทะเบียน
+              </h2>
+              <p className="mt-1 text-base text-ink-2">
+                ทุกหน้าใช้เครื่องหมายชุดเดียวกัน หนึ่งสีมีความหมายเดียว
+              </p>
             </div>
-          </figure>
+
+            <dl className="divide-y divide-edge px-2 sm:px-3">
+              {legend.map((item) => (
+                <div key={item.title} className="flex items-center gap-4 py-3">
+                  <span className="flex w-16 shrink-0 justify-start">{item.mark}</span>
+                  <div className="min-w-0">
+                    <dt className="text-base font-medium text-ink">{item.title}</dt>
+                    <dd className="text-meta text-ink-2">{item.description}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </section>
 
@@ -121,43 +155,17 @@ export default function Landing() {
         </ul>
       </section>
 
-      {/* แผ่นป้ายติดต่อ — สลักไว้ที่ขอบล่างของตู้ */}
+      {/* แผ่นป้ายชื่อระบบ — สลักไว้ที่ขอบล่างของตู้ */}
       <footer className="border-t border-black/40 bg-rail">
-        <div className="mx-auto grid max-w-rail gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6 sm:py-12">
-          <div>
-            <h2 className="mb-2 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-rail-2">
-              ที่อยู่
-            </h2>
-            <p className="text-base leading-relaxed text-ink-rail">
-              119 ถนนเพชรเกษม ตำบลคลองทราย
-              <br />
-              อำเภอนาทวี จังหวัดสงขลา 90160
-            </p>
-          </div>
-          <div>
-            <h2 className="mb-2 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-rail-2">
-              อีเมล
-            </h2>
-            <a
-              href="mailto:Srinakarin.school@gmail.com"
-              className="text-base text-ink-rail underline decoration-white/30 hover:decoration-white"
-            >
-              Srinakarin.school@gmail.com
-            </a>
-          </div>
-          <div>
-            <h2 className="mb-2 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-rail-2">
-              โทรศัพท์
-            </h2>
-            <p className="font-mono text-base leading-relaxed text-ink-rail">
-              <a href="tel:074371744" className="hover:underline">
-                074-371744-5
-              </a>
-              <br />
-              <a href="tel:0825234382" className="hover:underline">
-                082-523-4382
-              </a>
-            </p>
+        <div className="mx-auto max-w-rail px-4 py-8 sm:px-6 sm:py-10">
+          <div className="flex items-center gap-2.5">
+            <LogoBadge />
+            <div>
+              <p className="text-[0.9375rem] font-semibold leading-tight text-ink-rail">
+                StuffNext
+              </p>
+              <p className="text-meta text-ink-rail-2">ระบบทะเบียนครุภัณฑ์ ยืม-คืนข้ามห้อง</p>
+            </div>
           </div>
         </div>
       </footer>

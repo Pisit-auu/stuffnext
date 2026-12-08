@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="StuffNext">
+  <title>StuffNext</title>
+  <rect width="32" height="32" rx="2" fill="#1d2021"/>
+  <g><path fill="#f2f2ef" fill-rule="evenodd" d="M5 8H20L28 16L20 24H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM8 12h2v8H8ZM12 12h2v8h-2ZM16 12h2v8h-2ZM23.5 16a1.5 1.5 0 1 1-3 0a1.5 1.5 0 0 1 3 0Z"/><rect x="16" y="12" width="2" height="8" fill="#b23a0b"/></g>
+</svg>

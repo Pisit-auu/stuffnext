@@ -77,7 +77,7 @@ export default function CreateLocation() {
             required
             value={namelocation}
             error={errors.name}
-            placeholder="เช่น ห้อง 213 หรือ ห้องพักครูวิทยาศาสตร์"
+            placeholder="เช่น ห้อง 213 หรือ ห้องประชุมชั้น 2"
             onChange={(e) => setNamelocation(e.target.value)}
           />
           <TextField
@@ -85,7 +85,7 @@ export default function CreateLocation() {
             required
             value={nameteacher}
             error={errors.teacher}
-            placeholder="ชื่อครูหรือเจ้าหน้าที่ที่ดูแลห้องนี้"
+            placeholder="ชื่อเจ้าหน้าที่ที่ดูแลห้องนี้"
             onChange={(e) => setNameteacher(e.target.value)}
           />
           <SelectField

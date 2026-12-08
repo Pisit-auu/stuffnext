@@ -23,11 +23,11 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ทะเบียนครุภัณฑ์ · Srinakarin",
-    template: "%s · ทะเบียนครุภัณฑ์ Srinakarin",
+    default: "ทะเบียนครุภัณฑ์ · StuffNext",
+    template: "%s · ทะเบียนครุภัณฑ์ StuffNext",
   },
   description:
-    "ระบบบริหารจัดการครุภัณฑ์ของโรงเรียนศรีนครินทร์วิทยานุเคราะห์ — รู้ว่าของอยู่ห้องไหน ใครยืมไป และเหลือให้ยืมกี่ชิ้น",
+    "StuffNext ระบบบริหารจัดการครุภัณฑ์ — รู้ว่าของอยู่ห้องไหน ใครยืมไป และเหลือให้ยืมกี่ชิ้น",
 };
 
 export default async function RootLayout({

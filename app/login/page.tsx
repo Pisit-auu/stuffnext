@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Button } from "../component/ui/Button";
 import { TextField } from "../component/ui/Field";
 import { IconAlert, IconChevronLeft, IconLock } from "../component/ui/icons";
+import { LogoBadge } from "../component/ui/Logo";
 
 export default function SignIn() {
   const [username, setUsername] = useState("");
@@ -57,20 +58,18 @@ export default function SignIn() {
         </Link>
 
         <div className="py-10 lg:py-0">
-          <span className="mb-6 inline-flex h-9 items-center border border-white/25 px-2.5 font-mono text-sm tracking-[0.14em] text-ink-rail">
-            SNK
-          </span>
+          <LogoBadge size={48} className="mb-6" />
           <h1 className="text-[2rem] font-semibold leading-tight text-ink-rail sm:text-[2.5rem]">
             ทะเบียนครุภัณฑ์
           </h1>
           <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-relaxed text-ink-rail-2">
             เข้าสู่ระบบเพื่อยืม-คืนครุภัณฑ์ ดูสถานะรายการของคุณ
-            และจัดการทะเบียนของโรงเรียน
+            และจัดการทะเบียนของหน่วยงาน
           </p>
         </div>
 
         <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-rail-2">
-          Srinakarin Wittayanukhro School
+          StuffNext
         </p>
       </section>
 
