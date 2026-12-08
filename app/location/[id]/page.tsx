@@ -506,7 +506,7 @@ export default function RoomPage() {
             <TextAreaField
               label="หมายเหตุ"
               rows={2}
-              placeholder="เช่น ใช้ในงานกีฬาสี คืนวันศุกร์"
+              placeholder="เช่น ใช้ในงานประชุม คืนวันศุกร์"
               value={note}
               onChange={(e) => setNote(e.target.value)}
             />
